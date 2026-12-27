@@ -27,7 +27,7 @@ router.get('/horoscope', async (req, res) => {
       astros[key] = {
         ...astros[key],
         name: key,
-        position: { longitude, degrees: gradosEnteros, minutes: minutos, seconds },
+       position: { longitude, degrees: gradosEnteros, minutes: minutos, seconds: segundos },
         sign: Math.floor(longitude / 30) + 1
       }
     })
