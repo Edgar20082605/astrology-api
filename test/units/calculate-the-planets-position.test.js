@@ -34,4 +34,12 @@ describe('Calculate the planets position in a moment', () => {
     expect(mercury.position.minutes).toBe(50)
     expect(mercury.position.seconds).toBe(55)
   })
+
+  it('calculates lunar nodes 180 degrees apart', async () => {
+    const node = await astrologer.position('node', moment)
+    const southNode = await astrologer.position('south_node', moment)
+    const separation = (southNode.position.longitude - node.position.longitude + 360) % 360
+
+    expect(separation).toBeCloseTo(180, 8)
+  })
 })
