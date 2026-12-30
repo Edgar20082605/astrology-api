@@ -21,6 +21,7 @@ const {
   SE_CHIRON,
   SE_CERES,
   SE_PALLAS,
+  SE_TRUE_NODE,
   SEFLG_SWIEPH,
   SEFLG_SPEED
 } = sweph.constants
@@ -41,7 +42,9 @@ const PLANETS = {
   ceres: SE_CERES,
   vesta: SE_VESTA,
   pallas: SE_PALLAS,
-  juno: SE_JUNO
+  juno: SE_JUNO,
+  node: SE_TRUE_NODE,
+  south_node: SE_TRUE_NODE
 }
 
 const planetsByType = {
@@ -60,7 +63,9 @@ const planetsByType = {
   ceres: 'other',
   vesta: 'other',
   pallas: 'other',
-  juno: 'other'
+  juno: 'other',
+  node: 'other',
+  south_node: 'other'
 }
 
 const FLAG = SEFLG_SPEED | SEFLG_SWIEPH
@@ -72,7 +77,7 @@ const isRetrograde = (speed) => speed < 0
 const position = (astrologyObject, moment) => {
   const julianDay = utcToJulianEt(moment)
   const { data } = getPositionOfAstro(astrologyObject, julianDay)
-  const longitude = data[0]
+  const longitude = ((data[0] + (astrologyObject === 'south_node' ? 180 : 0)) % 360 + 360) % 360
   const speed = data[3]
   const dms = degreesToDms(longitude)
   const retrograde = isRetrograde(speed)
